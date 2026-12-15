@@ -2523,6 +2523,16 @@ async function doLogin() {
   if (_loginInProgress) return;
   _loginInProgress = true;
 
+  // 僅記錄各登入階段耗時，不記錄帳號、密碼、Session 或會員個資。
+  const _loginPerfStart = performance.now();
+  const _loginPerfMarks = [];
+  const markLoginPerf = (label) => {
+    const elapsed = Math.round(performance.now() - _loginPerfStart);
+    _loginPerfMarks.push({ 階段: label, 累計毫秒: elapsed });
+    console.info('[登入效能]', label + ': ' + elapsed + 'ms');
+  };
+  markLoginPerf('按下登入鍵');
+
   const uid = document.getElementById('acc').value.trim();
   const upw = document.getElementById('pw').value;
   if (!uid || !upw) {
@@ -2553,6 +2563,7 @@ async function doLogin() {
       })
     });
     res = await raw.json();
+    markLoginPerf('帳密驗證與登入 API 回應完成');
     if (!isCurrentLogin()) return;
   } catch(e) {
     if (!isCurrentLogin()) return;
@@ -2595,6 +2606,7 @@ async function doLogin() {
         })
       });
       checkRes = await raw.json();
+      markLoginPerf('額外會員同意狀態查詢完成');
       if (!isCurrentLogin()) return;
     } catch(e) {
       if (!isCurrentLogin()) return;
@@ -2604,6 +2616,7 @@ async function doLogin() {
     }
   }
 
+  if (res.memberConsentStatus) markLoginPerf('登入回應已包含會員同意狀態');
   if (!checkRes || !checkRes.success) {
     showLoginError((checkRes && checkRes.message) || '會員驗證暫時無法完成，請稍後再試。');
     return;
@@ -2614,6 +2627,7 @@ async function doLogin() {
   if (!checkRes.allConsented) {
     // 法律文件需要使用者閱讀時，暫時收起等待層，避免遮住正式同意視窗。
     await fetchLegalDocsIfNeeded(controller.signal);
+    markLoginPerf('必要條款文件載入完成');
     if (!isCurrentLogin()) return;
     setLoginOverlayVisible(false);
     const missingDocs = checkRes.missing || [];
@@ -2671,6 +2685,7 @@ async function doLogin() {
         })
       });
       recordRes = await raw.json();
+      markLoginPerf('會員同意紀錄儲存完成');
       if (!isCurrentLogin()) return;
     } catch(e) {
       if (!isCurrentLogin()) return;
@@ -2688,8 +2703,10 @@ async function doLogin() {
 
   if (!isCurrentLogin()) return;
   setLoginStep('ls_load','running');
+  markLoginPerf('開始更新會員首頁');
   updateSuspensionUI();
   render();
+  markLoginPerf('會員首頁渲染完成');
 
   document.getElementById('loginView').style.display = 'none';
   document.getElementById('appView').style.display = 'block';
@@ -2698,6 +2715,10 @@ async function doLogin() {
   checkWinningInvoices();
 
   finishLoginOverlay();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    markLoginPerf('登入畫面更新完成');
+    console.table(_loginPerfMarks);
+  }));
 }
 
 function updateSuspensionUI() {
