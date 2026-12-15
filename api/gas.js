@@ -10,6 +10,8 @@ export default async function handler(req, res) {
     });
   }
 
+  const proxyStartedAt = performance.now();
+
   try {
     // ========================================================
     // 從 Vercel Environment Variables 取得 GAS 網址
@@ -51,6 +53,7 @@ export default async function handler(req, res) {
       })
     );
 
+    const gasFetchStartedAt = performance.now();
     const gasResponse =
       await fetch(GAS_URL, {
         method: "POST",
@@ -66,12 +69,28 @@ export default async function handler(req, res) {
         redirect: "follow"
       });
 
+    const gasHeadersReceivedAt = performance.now();
+    console.log("GAS proxy timing:", JSON.stringify({
+      action: proxyAction || "unknown",
+      phase: "GAS response headers received",
+      elapsedMs: Math.round(gasHeadersReceivedAt - gasFetchStartedAt),
+      totalElapsedMs: Math.round(gasHeadersReceivedAt - proxyStartedAt),
+      status: gasResponse.status
+    }));
+
     // ========================================================
     // 取得 GAS 原始回應
     // ========================================================
 
     const text =
       await gasResponse.text();
+    const gasBodyReadAt = performance.now();
+    console.log("GAS proxy timing:", JSON.stringify({
+      action: proxyAction || "unknown",
+      phase: "GAS response body read",
+      bodyReadMs: Math.round(gasBodyReadAt - gasHeadersReceivedAt),
+      totalElapsedMs: Math.round(gasBodyReadAt - proxyStartedAt)
+    }));
 
     console.log(
       "GAS HTTP status:",
@@ -108,6 +127,12 @@ export default async function handler(req, res) {
     // 將 GAS JSON 原樣回傳給前端
     // ========================================================
 
+    console.log("GAS proxy timing:", JSON.stringify({
+      action: proxyAction || "unknown",
+      phase: "proxy completed",
+      totalElapsedMs: Math.round(performance.now() - proxyStartedAt)
+    }));
+
     return res
       .status(
         gasResponse.ok
@@ -121,6 +146,10 @@ export default async function handler(req, res) {
       "GAS Proxy Error:",
       error
     );
+    console.error("GAS proxy timing:", JSON.stringify({
+      phase: "proxy failed",
+      totalElapsedMs: Math.round(performance.now() - proxyStartedAt)
+    }));
 
     return res.status(500).json({
       success: false,
