@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>服務總覽｜小佑的日常生活</title>
-<meta name="description" content="小佑的日常生活各項公開服務總覽。">
+<meta name="description" content="小佑的日常生活服務與員工內部工具總覽。">
 <style>
 :root{--bg:#fffafa;--text:#40363a;--muted:#7c6d72;--accent:#b95878;--line:#ead5dc;--soft:#f8e9ee}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;line-height:1.8}a{color:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
 header{border-bottom:1px solid var(--line);background:var(--bg)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;color:var(--accent)}.nav a{font-size:.82rem;color:var(--muted);text-decoration:none}
 main{padding:68px 0 80px}.eyebrow{font-size:.72rem;color:var(--accent);font-weight:800;letter-spacing:.12em}h1{margin:8px 0 14px;font-size:clamp(2.4rem,6vw,5rem);line-height:1.02;letter-spacing:-.045em}.lead{max-width:720px;color:var(--muted)}
 .services{margin-top:44px;border-top:1px solid var(--line)}.service{display:grid;grid-template-columns:64px 1fr minmax(250px,.7fr);gap:28px;padding:34px 0;border-bottom:1px solid var(--line)}.no{color:var(--accent);font-weight:800}.service h2{margin:0 0 8px;font-size:clamp(1.4rem,3vw,2.2rem)}.service p{margin:0;color:var(--muted);font-size:.9rem}.actions{display:flex;flex-wrap:wrap;gap:8px;align-content:start}.btn{display:inline-block;padding:9px 15px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:.8rem;font-weight:800}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.support{margin-top:40px;padding:26px;background:var(--soft);border:1px solid var(--line);border-radius:20px}.support b{display:block;margin-bottom:5px}.support span{color:var(--muted);font-size:.82rem}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:58px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}.section-heading h2{margin:0;font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.035em}.section-heading p{margin:0;color:var(--muted);font-size:.8rem}.employee-subtitle{margin:30px 0 12px;font-size:1rem;color:var(--accent)}.employee-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.employee-card{padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff}.employee-card h3{margin:0 0 7px;font-size:1.05rem}.employee-card p{margin:0 0 16px;color:var(--muted);font-size:.82rem}.employee-card .actions{gap:8px}.employee-card .btn{font-size:.76rem}.employee-note{margin-top:20px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--soft);color:var(--muted);font-size:.8rem}.employee-note b{display:block;color:var(--text);margin-bottom:5px}.support{margin-top:40px;padding:26px;background:var(--soft);border:1px solid var(--line);border-radius:20px}.support b{display:block;margin-bottom:5px}.support span{color:var(--muted);font-size:.82rem}
 footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:.75rem}.foot{display:flex;justify-content:space-between;gap:14px}.foot a{color:var(--accent);text-decoration:none}
-@media(max-width:700px){.service{grid-template-columns:44px 1fr}.actions{grid-column:2}}@media(max-width:480px){.service{grid-template-columns:1fr}.actions{grid-column:1}.foot{display:block}.foot a{display:inline-block;margin-top:8px}}
+@media(max-width:700px){.service{grid-template-columns:44px 1fr}.actions{grid-column:2}.employee-grid{grid-template-columns:1fr}.section-heading{align-items:start;flex-direction:column}}@media(max-width:480px){.service{grid-template-columns:1fr}.actions{grid-column:1}.foot{display:block}.foot a{display:inline-block;margin-top:8px}}
 .brand-footer{margin:44px 0 8px;padding:28px 0 10px;border-top:1px solid var(--line);color:var(--text)}
 .brand-footer-kicker{font-size:.65em;letter-spacing:.2em;color:var(--accent);margin-bottom:8px}
 .brand-footer-title{font-size:1.25em;font-weight:850;margin-bottom:5px}
@@ -61,10 +61,28 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);f
 <div class="eyebrow">服務總覽</div>
 <h1>一個入口，找到所有日常服務。</h1>
 <p class="lead">目前公開服務分為會員、代繳費與預約管理。各平台維持自己的資料與登入流程，透過共通導覽互相連結。</p>
+<section aria-labelledby="services-heading">
+<div class="section-heading"><h2 id="services-heading">服務</h2><p>提供會員與客戶使用的日常服務</p></div>
 <section class="services">
 <article class="service"><div class="no">01</div><div><h2>行動會員</h2><p>會員、訂單、帳單、優惠券、電子發票、物流、先享後付與客服等會員服務。</p></div><div class="actions"><a class="btn primary" href="https://daily-user.vercel.app/">進入行動會員</a></div></article>
-<article class="service"><div class="no">02</div><div><h2>生活代繳費</h2><p>提供代繳費項目、預定繳費、繳費紀錄與客戶查詢等服務。</p></div><div class="actions"><a class="btn primary" href="https://daily-pay-user.vercel.app/">進入生活代繳費</a></div></article>
-<article class="service"><div class="no">03</div><div><h2>預約管理</h2><p>查看可預約時段、建立預約並管理既有預約行程。</p></div><div class="actions"><a class="btn primary" href="https://daily-reserve-user.vercel.app/">進入預約管理</a></div></article>
+<article class="service"><div class="no">02</div><div><h2>生活代繳費平台</h2><p>提供代繳費項目、預定繳費、繳費紀錄與客戶查詢等服務。</p></div><div class="actions"><a class="btn primary" href="https://daily-pay-user.vercel.app/">進入生活代繳費</a></div></article>
+<article class="service"><div class="no">03</div><div><h2>預約平台</h2><p>查看可預約時段、建立預約並管理既有預約行程。</p></div><div class="actions"><a class="btn primary" href="https://daily-reserve-user.vercel.app/">進入預約平台</a></div></article>
+</section>
+</section>
+<section aria-labelledby="employees-heading">
+<div class="section-heading"><h2 id="employees-heading">員工</h2><p>提供內部作業與平台管理入口</p></div>
+<h3 class="employee-subtitle">內部作業工具</h3>
+<div class="employee-grid">
+<article class="employee-card"><h3>內部收據列印系統</h3><p>提供正式收據、月票購買、退款、先享後付收款證明及列印相關作業。</p><div class="actions"><a class="btn primary" href="https://daily-pay-user.vercel.app/print">開啟收據列印系統</a></div></article>
+</div>
+<h3 class="employee-subtitle">各平台管理後台</h3>
+<div class="employee-grid">
+<article class="employee-card"><h3>行動會員管理後台</h3><p>行動會員平台的管理入口。</p><div class="actions"><a class="btn primary" href="https://daily-user.vercel.app/admin">開啟管理後台</a></div></article>
+<article class="employee-card"><h3>生活代繳費管理後台</h3><p>生活代繳費平台的管理入口。</p><div class="actions"><a class="btn primary" href="https://daily-pay-user.vercel.app/admin">開啟管理後台</a></div></article>
+<article class="employee-card"><h3>預約平台管理後台</h3><p>預約平台的管理入口。</p><div class="actions"><a class="btn primary" href="https://daily-reserve-user.vercel.app/admin">開啟管理後台</a></div></article>
+<article class="employee-card"><h3>其他平台管理後台</h3><p>保留擴充位置，待其他平台建置後新增入口。</p><div class="actions"><span class="btn" aria-disabled="true">尚未開放</span></div></article>
+</div>
+<div class="employee-note"><b>員工專區使用提醒</b>員工入口應依員工角色及權限顯示。各平台管理後台仍須分別登入，並由各平台伺服器獨立驗證授權；本頁的入口顯示不代表已取得管理權限。</div>
 </section>
 <div class="support"><b>需要協助？</b><span>可由統一客服中心取得服務協助。客服時間：每日 09:00－22:00。</span></div>
 </main>
